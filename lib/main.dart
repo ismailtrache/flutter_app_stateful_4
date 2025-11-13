@@ -12,6 +12,7 @@ class MyWidget extends StatefulWidget {
 }
 
 class _MyWidgetState extends State<MyWidget> {
+  double degre = 0;
   int compteur = 0;
 
   @override
@@ -27,9 +28,7 @@ class _MyWidgetState extends State<MyWidget> {
             children: [
               const Text('Atelier 4 - StatefulWidget'),
               Text('La valeur du compteur est : $compteur'),
-
               const SizedBox(height: 20),
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -59,6 +58,19 @@ class _MyWidgetState extends State<MyWidget> {
                   ),
                 ],
               ),
+              Text('Merci de choisir le degré de rotation'),
+              Slider(
+                value: degre,
+                min: 0,
+                max: 360,
+                onChanged: (value) {
+                  setState(() {
+                    degre = value;
+                  });
+                },
+              ),
+              Text('Le degré de rotation est de : '
+                  '${degre.toStringAsFixed(0)}°'),
             ],
           ),
         ),
@@ -66,5 +78,3 @@ class _MyWidgetState extends State<MyWidget> {
     );
   }
 }
-
-

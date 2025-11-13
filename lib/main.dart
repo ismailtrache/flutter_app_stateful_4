@@ -20,7 +20,18 @@ class _MyWidgetState extends State<MyWidget> {
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [Text('Atelier 4 - statefulwidget')],
+            children: [
+              Text('Atelier 4 - statefulwidget'),
+              Text('La valeur du compteur est $compteur'),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    compteur++;
+                  });
+                },
+                child: Text('Incrémenter '),
+              ),
+            ],
           ),
         ),
       ),

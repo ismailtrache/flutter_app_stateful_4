@@ -13,42 +13,49 @@ class MyWidget extends StatefulWidget {
 
 class _MyWidgetState extends State<MyWidget> {
   int compteur = 0;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Atelier 4 - StatefulWidget'),
+        ),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text('Atelier 4 - statefulwidget'),
-              Text('La valeur du compteur est $compteur'),
+              const Text('Atelier 4 - StatefulWidget'),
+              Text('La valeur du compteur est : $compteur'),
+
+              const SizedBox(height: 20),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ElevatedButton(
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur--;
                       });
                     },
-                    child: Text('- ')),
-                    SizedBox(width: 10),
-                  ElevatedButton(
+                    icon: const Icon(Icons.remove),
+                  ),
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur = 0;
                       });
                     },
-                    child: Text('Réinitialiser ')),
-                    SizedBox(width: 10),
-                  ElevatedButton(
+                    icon: const Icon(Icons.refresh),
+                  ),
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur++;
                       });
                     },
-                    child: Text('+ '),
+                    icon: const Icon(Icons.add),
                   ),
                 ],
               ),
